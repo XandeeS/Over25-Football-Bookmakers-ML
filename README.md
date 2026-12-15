@@ -1,30 +1,31 @@
 # Over 2.5 vs the Bookmakers
 
-Previsão de jogos de futebol com 3 ou mais golos (**Over 2.5**) através de redes neuronais (**MLP** e **LSTM**), **Regressão Logística** e **Gradient Boosting**, comparada com as *odds* implícitas do mercado e o respetivo retorno em apostas.
+Prediction of football matches with 3 or more goals (**Over 2.5**) using neural networks (**MLP** and **LSTM**), **Logistic Regression**, and **Gradient Boosting**, compared against market-implied odds and simulated betting returns.
 
-**Autores:** Alexandre Sousa e Gustavo Araújo
+**Authors:** Alexandre Sousa and Gustavo Araújo
 
-## O que o projeto faz
+## What the Project Does
 
-- Utiliza dados históricos de **9 campeonatos europeus** (**20 692 jogos**) provenientes de `football-data.co.uk`.
-- Estima a probabilidade de um jogo terminar com 3 ou mais golos a partir da probabilidade implícita das *odds*, da forma recente das equipas (média dos últimos 5 jogos) e da liga.
-- Aplica divisão cronológica estrita (**treino até 2023/24**, **validação em 2024/25** e **teste em 2025/26**) para evitar *data leakage*.
-- Avalia e compara os modelos através de **log-loss**, **AUC** e **ROI** simulado nas apostas.
+- Uses historical data from **9 European leagues** (**20,692 matches**) sourced from `football-data.co.uk`.
+- Estimates the probability of a match ending with 3 or more goals based on implied odds probability, recent team form (5-match rolling average), and league context.
+- Applies a strict chronological split (**training up to 2023/24**, **validation in 2024/25**, and **testing in 2025/26**) to prevent *data leakage*.
+- Evaluates and compares models using **log-loss**, **AUC**, and simulated betting **ROI**.
 
-## Principais Conclusões
+## Key Findings
 
-Nenhum modelo superou o mercado de forma consistente e relevante — não se encontrou evidência robusta de valor lucrativo sustentado face às *odds* das casas de apostas.
+No model consistently and meaningfully outperformed the market — no robust evidence of sustained profitable value was found against bookmaker odds.
 
-## Estrutura do Repositório
+## Repository Structure
 
 ```text
 ├── data/
-│   └── csv.zip            # Arquivo comprimido com os ficheiros CSV dos jogos
+│   └── csv.zip            # Compressed archive containing match CSV files
 ├── docs/
-│   ├── Planeamento.pdf    # Documento de planeamento do projeto
-│   └── Relatório.pdf      # Relatório final completo
+│   ├── Planeamento.pdf    # Project planning document (in Portuguese)
+│   └── Relatório.pdf      # Complete final report (in Portuguese)
 ├── notebooks/
-│   └── notebook.ipynb     # Pipeline de preparação de dados, treino e avaliação
+│   └── notebook.ipynb     # Data preparation, training, and evaluation pipeline
 ├── .gitignore
 ├── README.md
 └── requirements.txt
+```
